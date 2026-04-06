@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4caf50" />
+    <meta name="description" content="Smart Task Manager PWA with offline support" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Smart Task Manager</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1>Smart Task Manager</h1>
+        <p class="subtitle">Plan your day. Stay productive.</p>
+
+        <section class="status-card">
+          <h2>Status</h2>
+          <p id="connectionStatus" class="status online">Online</p>
+          <button id="installBtn" class="btn install-btn" type="button" hidden>
+            Install App
+          </button>
+        </section>
+      </aside>
+
+      <main class="task-panel">
+        <form id="taskForm" class="task-form">
+          <label for="taskInput" class="sr-only">New task</label>
+          <input
+            id="taskInput"
+            name="taskInput"
+            type="text"
+            placeholder="Add a task..."
+            autocomplete="off"
+            required
+            maxlength="120"
+          />
+          <button type="submit" class="btn">Add</button>
+        </form>
+
+        <section class="task-toolbar">
+          <div class="filters" role="group" aria-label="Task filters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="active" type="button">Active</button>
+            <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+          </div>
+          <button id="clearCompletedBtn" class="btn btn-secondary" type="button">
+            Clear Completed
+          </button>
+        </section>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <p id="emptyState" class="empty-state">No tasks yet. Add your first task!</p>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
